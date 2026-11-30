@@ -22,13 +22,20 @@ const headers = {
 // Homepage: list custom object records in a table
 app.get('/', async (req, res) => {
     try {
-        const resp = await axios.get(baseUrl, {
-            headers,
-            params: { properties: PROPERTIES.join(','), limit: 100 }
-        });
+        // Page through all records, 100 at a time
+        let records = [];
+        let after;
+        do {
+            const resp = await axios.get(baseUrl, {
+                headers,
+                params: { properties: PROPERTIES.join(','), limit: 100, after }
+            });
+            records = records.concat(resp.data.results);
+            after = resp.data.paging ? resp.data.paging.next.after : undefined;
+        } while (after);
         res.render('homepage', {
             title: 'Movies | Integrating With HubSpot I Practicum',
-            records: resp.data.results
+            records
         });
     } catch (error) {
         console.error(error.response ? error.response.data : error.message);
