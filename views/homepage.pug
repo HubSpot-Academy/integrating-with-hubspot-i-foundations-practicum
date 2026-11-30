@@ -1,0 +1,20 @@
+doctype html
+html
+  head
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    a(href="/update-cobj") Add to this table
+    h1 Movies
+    table
+      thead
+        tr
+          th Name
+          th IMDb Rating
+          th Release Date
+      tbody
+        each record in records
+          tr
+            td= record.properties.name
+            td= record.properties.imdb_rating
+            td= record.properties.release_date
