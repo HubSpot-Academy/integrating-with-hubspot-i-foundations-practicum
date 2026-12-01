@@ -1,0 +1,17 @@
+doctype html
+html
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        a.link(href="/") Return to the homepage
+        h1 Add a new plant
+        form(action="/update-cobj" method="POST")
+            label(for="name") Name
+            input#name(type="text" name="name" required)
+            label(for="species") Species
+            input#species(type="text" name="species" required)
+            label(for="care_level") Care level
+            input#care_level(type="text" name="care_level" required)
+            button(type="submit") Create record
