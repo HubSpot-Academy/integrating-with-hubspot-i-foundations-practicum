@@ -1,0 +1,21 @@
+doctype html
+html
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        a.link(href="/update-cobj") Add to this table
+        h1 Plants
+        table
+            thead
+                tr
+                    th Name
+                    th Species
+                    th Care level
+            tbody
+                each plant in data
+                    tr
+                        td= plant.properties.name
+                        td= plant.properties.species
+                        td= plant.properties.care_level
