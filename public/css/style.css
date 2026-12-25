@@ -56,3 +56,32 @@ input[type="submit"] {
     padding: .375rem 1rem;
     margin-top: 10px;
 }
+
+a {
+    display: inline-block;
+    margin: 0 1rem;
+    color: #ff7a59;
+    font-size: 18px;
+}
+
+.table {
+    margin: 1rem;
+    border-collapse: collapse;
+    width: calc(100% - 2rem);
+}
+
+.table th, .table td {
+    border: solid 1px lightgrey;
+    padding: .6rem .75rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.table thead th {
+    background-color: #f5f8fa;
+}
+
+.error {
+    color: #d94f4f;
+    margin: 0 1rem;
+}

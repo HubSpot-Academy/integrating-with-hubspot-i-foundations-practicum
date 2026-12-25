@@ -1,0 +1,19 @@
+doctype html
+html(lang="en")
+    head
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        meta(name="author" content="kirtikumar vasani")
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        h1= title
+        a(href="/") Return to the homepage
+        .form-wrapper
+            form(action="/update-cobj" method="POST")
+                label(for="plant_name") Plant Name
+                input#plant_name(type="text" name="plant_name" placeholder="e.g. Rose")
+                label(for="leaf_color") Leaf Color
+                input#leaf_color(type="text" name="leaf_color" placeholder="e.g. green")
+                label(for="type") Plant Type
+                input#type(type="text" name="type" placeholder="e.g. Indore")
+                input(type="submit" value="Create Record")

@@ -1,27 +1,76 @@
-# Welcome to the Integrating With HubSpot I: Foundations Practicum
+# Integrating With HubSpot I: Foundations Practicum
 
-This repository is for the Integrating With HubSpot I: Foundations course. This practicum is one of two requirements for receiving your Integrating With HubSpot I: Foundations certification. You must also take the exam and receive a passing grade (at least 75%).
+A Node.js and Express application that creates, retrieves, and displays custom object records in a HubSpot developer test account. The application uses Pug templates and the HubSpot CRM API.
 
-To read the full directions, please go to the [practicum instructions](https://app.hubspot.com/academy/l/tracks/1092124/1093824/5493?language=en).
+**Author:** kirtikumar vasani
 
-**Put your HubSpot developer test account custom objects URL link here:** https://app.hubspot.com/contacts/52303273/objects/2-75343986/views/all/list
-___
-## Tips:
-- Commit to your repository often. Even if you make small tweaks to your code, it’s best to be committing to your repository frequently.
-- The subject of the custom object is up to you. Feel free to get creative!
-- Please create a test account and include your private app access token in your repo.
-- Ensure you re-merge any working branches into the main branch.
-- DO NOT ADD YOUR PRIVATE APP TOKEN TO YOUR REPOSITORY. 
+**HubSpot custom objects:** https://app.hubspot.com/contacts/52303273/objects/2-75526876/views/all/list
 
-## Pre-requisites:
-- Using [Node](https://nodejs.org/en/download) and node packages
-- Using [Express](https://expressjs.com/en/starter/installing.html)
-- Using [Axios](https://axios-http.com/docs/intro)
-- Using [Pug templating system](https://pugjs.org/api/getting-started.html)
-- Using the command line
-- Using [Git and GitHub](https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners)
+## Features
 
-## Requirements
-- All work must be your own. During the grading process we will check the revision history. Submissions that do not meet this requirement will not be considered.
-- You must have at least two new routes in your index.js file and one new pug template for the homepage.
-- You must create a developer test account and link to it in your README.md file. Submissions that do not meet this requirement will not be considered.
+- Displays Plants detail stored in a HubSpot custom object
+- Provides a form to add new custom object records
+- Creates records through the HubSpot CRM API
+- Uses environment variables to keep private credentials out of source control
+
+## Technologies
+
+- Node.js
+- Express
+- Pug
+- Axios
+- dotenv
+
+## Prerequisites
+
+- Node.js and npm
+- A HubSpot developer test account
+- A private app with permission to read and write the custom object
+- A custom object type with the following properties:
+  - `name` — text
+  - `bio` — text
+  - `power_level` — number
+
+## Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone <repository-url>
+   cd kirtikumar-vasani-iwh-i-practicum
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Create a `.env` file in the project root:
+
+   ```env
+   HUBSPOT_PRIVATE_APP_ACCESS=your_private_app_access_token
+   CUSTOM_OBJECT_TYPE_ID=your_custom_object_type_id
+   ```
+
+   The custom object type ID should match the object ID used in your HubSpot test account.
+
+4. Start the application:
+
+   ```bash
+   node index.js
+   ```
+
+5. Open http://localhost:3000 in your browser.
+
+## Routes
+
+| Method | Route | Description |
+|---|---|---|
+| `GET` | `/` | Retrieves and displays custom object records |
+| `GET` | `/update-cobj` | Displays the create-record form |
+| `POST` | `/update-cobj` | Creates a new custom object record and redirects to the homepage |
+
+## Security
+
+Do not add your HubSpot private app access token to the repository or commit it to version control. The `.env` file is excluded by `.gitignore`.

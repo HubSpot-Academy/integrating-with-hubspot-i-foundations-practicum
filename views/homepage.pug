@@ -1,0 +1,24 @@
+doctype html
+html(lang="en")
+    head
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        meta(name="author" content="kirtikumar vasani")
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        h1 Plants detail
+        a(href="/update-cobj") Add to this table
+        if error
+            p.error #{error}
+        table.table
+            thead
+                tr
+                    th Plant Name
+                    th Leaf Color
+                    th Plant Type
+            tbody
+                each record in data
+                    tr
+                        td #{record.properties.plant_name}
+                        td #{record.properties.leaf_color}
+                        td #{record.properties.type }
