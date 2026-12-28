@@ -5,19 +5,22 @@ html(lang="en")
         meta(name="viewport" content="width=device-width, initial-scale=1")
         link(rel="stylesheet", href="/css/style.css")
     body
+        - const values = bread ? bread.properties : { time: "0 hr 0 min", prep_and_rest_time: "0 hr 0 min" }
         .form-wrapper
-            h1 Add a Bread
+            h1= bread ? "Edit Bread" : "Add a Bread"
             form(action="/update-cobj" method="POST")
+                if bread
+                    input(type="hidden" name="id" value=bread.id)
                 label(for="name") Name
-                input#name(type="text" name="name" required)
+                input#name(type="text" name="name" value=values.name required)
                 label(for="difficulty") Difficulty
                 select#difficulty(name="difficulty" required)
                     option(value="") Select a difficulty
                     each level in ["Easy", "Medium", "Difficult"]
-                        option(value=level)= level
+                        option(value=level selected=(level === values.difficulty))= level
                 label(for="time") Bake Time
-                input#time(type="text" name="time" required)
+                input#time(type="text" name="time" value=values.time required)
                 label(for="prep_and_rest_time") Prep and Rest Time
-                input#prep_and_rest_time(type="text" name="prep_and_rest_time" required)
-                input(type="submit" value="Add bread")
+                input#prep_and_rest_time(type="text" name="prep_and_rest_time" value=values.prep_and_rest_time required)
+                input(type="submit" value=(bread ? "Save changes" : "Add bread"))
             a(href="/") Return to the homepage

@@ -6,8 +6,8 @@ html(lang="en")
         link(rel="stylesheet", href="/css/style.css")
     body
         .table-wrapper
-            h1 Breads
-            a(href="/update-cobj") Add to the bread list
+            h1 🍞 Breads 🍞
+            a(href="/update-cobj") Add to the bakery
             table
                 thead
                     tr
@@ -18,7 +18,8 @@ html(lang="en")
                 tbody
                     each bread in data
                         tr
-                            td= bread.properties.name
+                            td
+                                a(href=`/update-cobj?id=${bread.id}`)= bread.properties.name || "(unnamed)"
                             td= bread.properties.difficulty
                             td= bread.properties.time
                             td= bread.properties.prep_and_rest_time
