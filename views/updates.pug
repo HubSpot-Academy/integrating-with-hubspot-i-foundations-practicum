@@ -1,0 +1,23 @@
+doctype html
+html(lang="en")
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        .form-wrapper
+            h1 Add a Bread
+            form(action="/update-cobj" method="POST")
+                label(for="name") Name
+                input#name(type="text" name="name" required)
+                label(for="difficulty") Difficulty
+                select#difficulty(name="difficulty" required)
+                    option(value="") Select a difficulty
+                    each level in ["Easy", "Medium", "Difficult"]
+                        option(value=level)= level
+                label(for="time") Bake Time
+                input#time(type="text" name="time" required)
+                label(for="prep_and_rest_time") Prep and Rest Time
+                input#prep_and_rest_time(type="text" name="prep_and_rest_time" required)
+                input(type="submit" value="Add bread")
+            a(href="/") Return to the homepage

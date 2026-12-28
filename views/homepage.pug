@@ -1,0 +1,27 @@
+doctype html
+html(lang="en")
+    head
+        title= title
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        .table-wrapper
+            h1 Breads
+            a(href="/update-cobj") Add to the bread list
+            table
+                thead
+                    tr
+                        th Name
+                        th Difficulty
+                        th Bake Time
+                        th Prep and Rest Time
+                tbody
+                    each bread in data
+                        tr
+                            td= bread.properties.name
+                            td= bread.properties.difficulty
+                            td= bread.properties.time
+                            td= bread.properties.prep_and_rest_time
+                    else
+                        tr
+                            td(colspan="4") No breads yet.
