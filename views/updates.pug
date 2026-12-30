@@ -1,0 +1,21 @@
+doctype html
+html
+  head
+    title= title
+    meta(name="viewport", content="width=device-width, initial-scale=1")
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    h1 Add a New Anime
+    a(href="/") Return to the homepage
+
+    form(action="/update-cobj", method="POST")
+      div
+        label(for="name") Name:
+        input(type="text", name="name", id="name", required)
+      div
+        label(for="number_of_episodes") Number of Episodes:
+        input(type="number", name="number_of_episodes", id="number_of_episodes", required)
+      div
+        label(for="genre") Genre:
+        input(type="text", name="genre", id="genre", required)
+      button(type="submit") Create Anime
